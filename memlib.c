@@ -31,9 +31,12 @@ static char *mem_max_addr;   /* largest legal heap address */
  */
 void mem_init(void)
 {
-    /* allocate the storage we will use to model the available VM */
-    if ((mem_start_brk = (char *)malloc(MAX_HEAP)) == NULL) {
-        fprintf(stderr, "mem_init error: malloc failed to allocate heap\n");
+    /* allocate the storage we will use to model the available VM using mmap */
+    mem_start_brk = (char *)mmap(NULL, MAX_HEAP,
+                                PROT_READ | PROT_WRITE,
+                                MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    if (mem_start_brk == (char *)-1) {
+        fprintf(stderr, "mem_init error: mmap failed to allocate heap\n");
         exit(1);
     }
 
