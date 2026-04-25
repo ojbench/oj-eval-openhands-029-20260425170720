@@ -1,0 +1,31 @@
+
+
+
+
+
+/*
+ * memlib.h - declares a simple malloc package implementation
+ */
+#ifndef _MEMLIB_H
+#define _MEMLIB_H
+
+#include <stdio.h>
+#include <stdlib.h>
+
+/* Maximum heap size */
+#define MAX_HEAP (1<<20)  /* 1MB */
+
+/* Function prototypes */
+void mem_init(void);
+void mem_reset_brk(void);
+void *mem_sbrk(int incr);
+void *mem_heap_lo(void);
+void *mem_heap_hi(void);
+size_t mem_heapsize(void);
+size_t mem_pagesize(void);
+
+#endif /* _MEMLIB_H */
+
+
+
+
