@@ -12,7 +12,7 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall -Werror -g")
 
 # Create executable
-add_executable(code mm.c memlib.c)
+add_executable(code test.c mm.c memlib.c)
 
 # Link with necessary libraries
 target_link_libraries(code m)
